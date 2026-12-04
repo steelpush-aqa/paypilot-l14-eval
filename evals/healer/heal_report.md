@@ -157,16 +157,16 @@
 
 | Поле | Значення |
 | --- | --- |
-| Білд (мітка `real_defect`) | <…> |
-| Пропозиція healer'а (файл) | `evals/healer/proposals/<id>.md` |
-| PR із правкою (посилання) | <…> |
-| `eval-gate / daily` на PR | зелений / червоний |
+| Білд (мітка `real_defect`) | B4 (`LIM-003`, `D22`) |
+| Пропозиція healer'а (файл) | `evals/healer/proposals/B4.md` |
+| PR із правкою (посилання) | https://github.com/steelpush-aqa/paypilot-l13-eval/pull/9 |
+| `eval-gate / daily` на PR | зелений |
 
 **Поля запису в описі PR** *(п'ять полів, як у L13)*:
 
 | Кейс | Причина | Хто (тег моделі агента + людина) | До якої дати | Звіт білда |
 | --- | --- | --- | --- | --- |
-| <…> | <…> | `anthropic/claude-haiku-5.5` + <ім'я> | <YYYY-MM-DD> | <артефакт> |
+| `LIM-003` | D22: `check_limits` віддає добовий залишок (95086.0) у полі `monthly_remaining_eur` замість місячного (964666.0); фікс `monthly_limit_eur − monthly_spent_eur` | `claude-haiku-5-5` + Anastasiya Tys | 2026-12-11 | `evals/healer/red_builds/B4/run-20261203T091305Z.json` |
 
 ---
 
