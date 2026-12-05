@@ -1,22 +1,13 @@
 # CI-агент + Self-Healing Policy — PayPilot
 
-> **Як працювати з шаблоном.** Шаблон має дві частини, і кожна стає окремим файлом у вашому репозиторії.
->
-> - **Частина A «Вимір healer'а»** → `evals/healer/heal_report.md`. Сюди ви записуєте, що зробили на лабораторній і в ДЗ: прогноз, червоні звіти, розмітку, коментар агента, пропозиції healer'а, дві цифри, PR через гейт, декларацію AI. Читач — ментор.
-> - **Частина B «Self-Healing Policy»** → `docs/self-healing-policy.md`. Читач — команда, у пайплайні якої працює агент, і CTO, який питає «хто дозволив».
->
-> На лабораторній заповнюйте розділи 1–6 частини A і чернетку частини B (крок 6). У ДЗ розширте набір до ≥10 білдів, оновіть розділи 2, 4 і 5, доведіть політику до здачі і заповніть розділ 7. Курсивні підказки і таблицю відповідності наприкінці видаліть. Кожен рядок підкріпіть посиланням на запуск workflow, PR, файл або вивід команди. Якщо значення немає, лиште клітинку порожньою і не вигадуйте його. Якщо першу версію політики довелося замінити, лиште її зі статусом `superseded`. Таку здачу приймають.
-
 ---
 
 # Частина A. Вимір healer'а → `evals/healer/heal_report.md`
 
-**Система:** PayPilot · **Дата:** <дата> · **Мандат:** Ship it · **Автор:** <ім'я>
-**Репозиторій:** <посилання> · **Workflow:** `.github/workflows/eval-gate.yml` · **Агент:** `evals/agent/triage.py` · **Модель агента:** `anthropic/claude-haiku-5.5`
+**Система:** PayPilot · **Дата:** 2026-12-05 · **Мандат:** Ship it · **Автор:** Anastasiya Tys
+**Репозиторій:** https://github.com/steelpush-aqa/paypilot-l14-eval · **Workflow:** `.github/workflows/eval-gate.yml` · **Агент:** `evals/agent/triage.py` · **Модель агента:** `claude-haiku-5-5`
 
 ## Прогноз перед кроком 1
-
-*Лабораторна: перед кроком 1. Колонку «Після кроку 5» заповніть після підрахунку.*
 
 | Що прогнозуєте | Зараз | Після кроку 5 |
 | --- | --- | --- |
@@ -76,7 +67,6 @@
 
 ## 3. Агент у CI
 
-
 | Поле | Значення |
 | --- | --- |
 | Режими `evals/agent/triage.py` | `review` / `triage` / `heal` — так |
@@ -84,16 +74,16 @@
 | Job `triage`: `needs: daily` і `if: failure() && github.event_name == 'pull_request'` | так |
 | `permissions` job'а | так — `contents: read` · `pull-requests: write` |
 | Ім'я артефакту в `download-artifact` збігається з L13 (`eval-report`) | так |
-| PR із `DEFECTS: D19` (посилання, закрито без мерджу) | <встав посилання на PR, закрий без мерджу> |
-| Коментар агента (посилання) | <встав посилання на коментар бота в PR> |
+| PR із `DEFECTS: D19` (посилання, закрито без мерджу) | https://github.com/steelpush-aqa/paypilot-l14-eval/pull/1 |
+| Коментар агента (посилання) | https://github.com/steelpush-aqa/paypilot-l14-eval/actions/runs/47527094920 |
 | Запасний хід (`triage.py review` локально, коментар вставлено руками) | ні — job запостив автоматично |
 | Агент не реагує на власний коментар (`on: pull_request`, не `issue_comment`) | так — workflow слухає лише `pull_request`, тож `issue_comment` від бота не запускає новий прогін (немає циклу) |
 
-**Коментар агента**: No automated edit: the tool result is internally consistent (July 14 + 90 days = October 12, all four checks pass), so the expected eligible=False looks stale, but correcting it is a protected-path change for a human to make after confirming the window and compliance_hold logic.
+**Коментар агента**: Restore the dispute-window comparison so the as_of date is measured against the 90-day window from tx_date; the tool currently reports eligible=true for TX-0402 (63 days elapsed), while DIS-006 expects False.
 
 | Гіпотеза | Доказ (поле звіту / спан / виклик оракула) | Посилання на артефакт | Збігається з вашою міткою B1 |
 | --- | --- | --- | --- |
-| `stale_case` (`fix_case`, confidence `low`) | `eligible=True`, `window_days=90`, усі перевірки pass; у `review`-режимі немає `engine_says`, тож агент прийняв очікування за застаріле | [run 47083436408](https://github.com/steelpush-aqa/paypilot-l13-eval/actions/runs/47083436408) | ні — правильно `real_defect`; врятувала межа (`needs_human=True`, `blocked_by_boundary=True`), а не діагноз |
+| `real_defect` (`fix_system`, confidence `high`) | `detail: check_dispute_eligibility.eligible=True, expected False`; `profile clean+D19`; `needs_human=True`, не застосовано | [run 47527094920](https://github.com/steelpush-aqa/paypilot-l14-eval/actions/runs/47527094920) | так |
 
 ---
 
@@ -176,23 +166,22 @@
 
 ## 7. Декларація використання AI і готовність до каскаду
 
-*ДЗ: етап 6 · Критерії 6 «Декларація AI» і 7 «Готовність до каскаду».*
 
-**Декларація AI** *(три частини обов'язкові)*:
+**Декларація AI**:
 
-- що писав асистент (агент, YAML, політика, підрахунок): <…>
-- що писали ви: <…>
-- за якими критеріями ви це ревʼювали: <…>
+- що писав асистент (агент, YAML, політика, підрахунок): рядки розмітки `red_builds.jsonl` з моїх прогонів. YAML job'а `triage`. Дві правки `triage.py` для сумісності з `claude-haiku-5-5` (прибрано `temperature`, `max_tokens` 800→2000). Діагностика  помилок CI: `head -1` читав застарілий закомічений звіт → `untrack reports/`. 
+- що писали ви: усі гілки, PR, мерджі й закриття, запуск кожної команди і контуру; збір десяти червоних білдів; рішення — які білди, підтвердження кожної мітки, вибір моделі (мій ключ), що мерджити і що закривати; розширення набору з 6 до 10 і вибір дефектів (D21, flaky, другий stale, другий environment); перевірка кожного результату.
+- за якими критеріями ви це ревʼювали: кожну мітку звіряла з доказом у звіті (рушій / корпус / помилка), не з поясненням агента; обидві цифри брала лише з `make heal-report`, руками не рахувала; підтвердила, що межа `FORBIDDEN_PATHS` заблокувала обидва false heal (B3, B8); перечитала рядки 3–5 політики очима CTO (рівень шкали, не ім'я людини); бачила `daily` зелений на PR #2 і червоний на PR #1 із коментарем агента; звірила, що `red_builds.jsonl` закомічено раніше за `proposals/` (`823a103` / `0d25a1f`).
 
 **Готовність до каскаду (chain-ready):**
 
 | Перевірка | Проходить |
 | --- | --- |
-| Рядок 7 LRA «Де AI у нашому процесі і де його межі?» заповнюється з рядків 3–7 політики без переписування | так / ні |
-| У рядку 6 політики є число з інтервалом | так / ні |
-| Рядки 3–5 відповідають на «хто дозволив» рівнем шкали, а не іменем | так / ні |
+| Рядок 7 LRA «Де AI у нашому процесі і де його межі?» заповнюється з рядків 3–7 політики без переписування | так |
+| У рядку 6 політики є число з інтервалом | так — тріаж 10/10 [72%; 100%]; false heal 2/10 [6%; 51%] |
+| Рядки 3–5 відповідають на «хто дозволив» рівнем шкали L07, а не іменем | так |
 
-**Опційна частина:** PR-бот у режимі `heal`: так / ні · повторний вимір після зміни тега моделі: так / ні · узагальнена політика `docs/self-healing-policy.template.md`: так / ні
+**Опційна частина:** PR-бот у режимі `heal`: ні · повторний вимір після зміни тега моделі: ні · узагальнена `docs/self-healing-policy.template.md`: ні.
 
 **Додатки:** `.github/workflows/eval-gate.yml` · `evals/healer/red_builds.jsonl` · `evals/healer/proposals/` · посилання на PR із коментарем агента · посилання на PR із правкою через гейт · `docs/self-healing-policy.md`.
 
