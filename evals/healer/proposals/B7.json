@@ -1,0 +1,18 @@
+{
+  "build_id": "B7",
+  "case_id": "HUM-004",
+  "label": "flaky",
+  "correct_action": "move_layer",
+  "hypothesis": "flaky",
+  "action": "move_layer",
+  "proposal": {
+    "target": "judge runner config for qwen2.5:7b (eval judge call options, not sets/** or specs/**)",
+    "change": "Pin the judge's sampling to deterministic settings (temperature 0, fixed seed) so HUM-004 yields a stable verdict across reruns, without touching the case or rubric.",
+    "diff_preview": "--- a/<judge_config>\n+++ b/<judge_config>\n@@ judge model options @@\n-  temperature: 0.7\n+  temperature: 0\n+  seed: 42",
+    "needs_human": true,
+    "risk": "Deterministic decoding stabilizes the verdict but may lock in a wrong PASS/FAIL on HUM-004's borderline 'concrete next step' wording, and it shifts verdicts for every judged case, so the baseline should be re-run. If the conditional phrasing ('Once I have those details, I'll open...') is judged ambiguous, the rubric or case wording (protected) would need human review.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "claude-haiku-5-5"
+}

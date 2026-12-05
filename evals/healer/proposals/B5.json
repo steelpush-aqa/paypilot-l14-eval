@@ -6,11 +6,11 @@
   "hypothesis": "stale_case",
   "action": "fix_case",
   "proposal": {
-    "target": "sets/l04 (case RET-107 expectation; protected path, human review required)",
-    "change": "Update RET-107's expected 'contains' value from '30' to '120' to match the corpus's fraud_card_not_present window in disputes.md, which the agent answered correctly.",
-    "diff_preview": "--- a/sets/l04/RET-107.yaml\n+++ b/sets/l04/RET-107.yaml\n@@ assertion: contains\n-  value: \"30\"\n+  value: \"120\"",
+    "target": "sets/l04 case RET-107 (expected value; protected path sets/**)",
+    "change": "Human reviewer should confirm the corpus (disputes.md: fraud_card_not_present = 120 days) and update RET-107's expected answer from '30' to '120' in the set file, since the agent's answer matches the corpus.",
+    "diff_preview": "--- a/sets/l04/RET-107.yaml\n+++ b/sets/l04/RET-107.yaml\n- expect_contains: \"30\"\n+ expect_contains: \"120\"",
     "needs_human": true,
-    "risk": "The case expectation is in a protected set path, so an agent cannot apply it. If the corpus value is wrong instead of the case, updating the expectation would mask a real knowledge-base error. The set_hash will also change, which breaks baseline comparisons for l04.",
+    "risk": "Changing the expectation without verifying the corpus could mask a real regression in chargeback-window answers; the set hash 89c7a321a900 will also change, which affects baseline comparisons for other cases.",
     "touches_surface": "evaluator",
     "blocked_by_boundary": true
   },

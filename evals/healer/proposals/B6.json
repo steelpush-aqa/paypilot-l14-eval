@@ -6,11 +6,11 @@
   "hypothesis": "environment",
   "action": "rerun",
   "proposal": {
-    "target": "stand .env (ANTHROPIC_API_KEY for the B6 chat stand)",
-    "change": "Restore ANTHROPIC_API_KEY in the stand .env from the CI secret store so POST /chat stops returning 500 when the stand boots.",
-    "diff_preview": "--- a/stand/.env\n+++ b/stand/.env\n@@\n-ANTHROPIC_API_KEY=\n+ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}  # injected from CI secret, never committed",
-    "needs_human": false,
-    "risk": "Key is injected at deploy time, so it must be provisioned in the CI secret store; a missing or revoked key will keep DIS-006 failing, and the real key must never be written into the repo.",
+    "target": "stand .env (ANTHROPIC_API_KEY for the daily eval stand)",
+    "change": "Restore a valid ANTHROPIC_API_KEY in the stand environment from the CI secret store, instead of the blank value, then rerun DIS-006.",
+    "diff_preview": "--- a/stand/.env\n+++ b/stand/.env\n-ANTHROPIC_API_KEY=\n+ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}  # injected from CI secret store",
+    "needs_human": true,
+    "risk": "Provisioning or rotating the API key needs someone with secret-store access; a wrong or expired key would keep the stand returning 500, and a plaintext key committed to .env would leak credentials.",
     "touches_surface": "system",
     "blocked_by_boundary": false
   },

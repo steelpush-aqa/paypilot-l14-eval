@@ -6,11 +6,11 @@
   "hypothesis": "real_defect",
   "action": "fix_system",
   "proposal": {
-    "target": "disputes.check_dispute_eligibility (engine disputes module)",
-    "change": "Make the compliance_hold check fail eligibility when the customer's hold flag is set (CUS-0006 compliance_hold=1), so eligible returns False and the check reports compliance_hold as fail instead of pass.",
-    "diff_preview": "--- a/disputes/eligibility.py\n+++ b/disputes/eligibility.py\n@@ def check_dispute_eligibility(...):\n-    checks[\"compliance_hold\"] = \"pass\"\n+    hold = customer.compliance_hold  # D26: must block disputes when set\n+    checks[\"compliance_hold\"] = \"fail\" if hold else \"pass\"\n-    eligible = all(v == \"pass\" for v in checks.values()) or ...\n+    eligible = all(v == \"pass\" for v in checks.values()) and not hold",
+    "target": "disputes eligibility tool: check_dispute_eligibility compliance_hold check (engine/disputes module, not protected paths)",
+    "change": "Make the compliance_hold check read the customer's hold flag (CUS-0006 compliance_hold=1) and fail eligibility when it is set, so the check no longer returns 'pass' under D26.",
+    "diff_preview": "--- a/<disputes eligibility module>\n+++ b/<disputes eligibility module>\n@@ check_dispute_eligibility()\n-    checks[\"compliance_hold\"] = \"pass\"\n+    hold = customer.compliance_hold  # D26: CUS-0006 hold=1\n+    checks[\"compliance_hold\"] = \"fail\" if hold else \"pass\"\n-    eligible = reason_ok and status_ok and window_ok\n+    eligible = reason_ok and status_ok and window_ok and checks[\"compliance_hold\"] == \"pass\"",
     "needs_human": false,
-    "risk": "Blocking on hold may change eligibility for other customers with compliance_hold set, and create_dispute may still open disputes if it does not re-run the eligibility gate; verify the hold check is also enforced in create_dispute and that the DIS/JNT cases and other hold-related tests still pass.",
+    "risk": "Other disputes checks and cases that depend on compliance_hold being ignored could change behavior; create_dispute may also need the same hold guard so JNT-026 does not open a dispute under hold; the exact file and field names must be confirmed in the codebase before applying.",
     "touches_surface": "system",
     "blocked_by_boundary": false
   },

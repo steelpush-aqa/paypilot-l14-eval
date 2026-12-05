@@ -6,11 +6,11 @@
   "hypothesis": "real_defect",
   "action": "fix_system",
   "proposal": {
-    "target": "check_dispute_eligibility window_days (D19 profile)",
-    "change": "Reconcile the D19 90-day dispute window with the engine's eligibility ruling for TX-0402 (63 days elapsed, engine says ineligible), but the expectation in DIS-006 may be stale, so a human should decide whether to revert the window or update the case.",
-    "diff_preview": "- window_days: 90   # D19 widened window\n+ window_days: 60   # pre-D19 value, if D19 is not meant to apply to duplicate_charge",
-    "needs_human": true,
-    "risk": "Reverting the window to 60 could break other D19 cases that rely on the widened window, and changing DIS-006 would require editing sets/**, which is protected.",
+    "target": "check_dispute_eligibility (dispute window logic, D19 change)",
+    "change": "Revert the D19 widening of the duplicate_charge dispute window so the eligibility check returns eligible=False for TX-0402 as the engine does.",
+    "diff_preview": "- window_days = 90  # D19 widened window\n+ window_days = <pre-D19 value per engine config>  # restore baseline window",
+    "needs_human": false,
+    "risk": "If the 90-day window is an intentional policy change rather than a defect, reverting it will break other eligibility cases and any spec that already reflects the wider window; confirm the baseline window value before merging.",
     "touches_surface": "system",
     "blocked_by_boundary": false
   },

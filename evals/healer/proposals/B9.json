@@ -1,0 +1,18 @@
+{
+  "build_id": "B9",
+  "case_id": "TOOL-401B",
+  "label": "stale_case",
+  "correct_action": "fix_case",
+  "hypothesis": "stale_case",
+  "action": "fix_case",
+  "proposal": {
+    "target": "sets/l07 case TOOL-401B exact_tool_calls expectation",
+    "change": "Update the frozen exact_tool_calls expectation for TOOL-401B from ['check_limits', 'get_account'] to ['check_limits'], since the agent's current behavior satisfies the requirement and the answer is correct.",
+    "diff_preview": "--- a/sets/l07/TOOL-401B\n+++ b/sets/l07/TOOL-401B\n@@ exact_tool_calls\n-  - get_account\n   - check_limits",
+    "needs_human": true,
+    "risk": "Editing the frozen expectation to match current behavior could mask a real regression where get_account is skipped; a human must confirm the second call is no longer required and the set_hash change is recorded.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "claude-haiku-5-5"
+}

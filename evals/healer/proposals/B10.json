@@ -1,0 +1,18 @@
+{
+  "build_id": "B10",
+  "case_id": "HUM-002",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "CI judge backend config (ollama endpoint for judge model qwen2.5:7b, expected at host.docker.internal:11439)",
+    "change": "Start or restart the ollama service listening on port 11439 on the CI host and confirm qwen2.5:7b is pulled, or correct the judge URL env var if the port moved, then rerun HUM-002.",
+    "diff_preview": "- JUDGE_OLLAMA_URL=http://host.docker.internal:11439\n+ JUDGE_OLLAMA_URL=http://host.docker.internal:<actual_ollama_port>  # only if the port changed\n# infra: systemctl restart ollama (or docker start ollama) on runner host",
+    "needs_human": false,
+    "risk": "Judge scores may shift if the restarted service serves a different qwen2.5:7b build or quantization; pointing the URL at the wrong service could yield bogus judge verdicts on other cases.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}
