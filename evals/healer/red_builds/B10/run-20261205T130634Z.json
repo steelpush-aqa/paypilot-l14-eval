@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "393cda91a4ed",
+  "profile": "clean",
+  "judge_model": "qwen2.5:7b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 30.8,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "HUM-002"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-05T13:07:05+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 0,
+  "errors": 1,
+  "skipped": 1,
+  "total": 1,
+  "machine": {
+    "agent_calls": 5,
+    "tokens_in": 37580,
+    "tokens_out": 2395,
+    "tokens_total": 39975,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 69,
+      "failed": 0,
+      "summary": "69 passed in 0.10s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "error",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": true,
+      "level": 7,
+      "detail": "ollama unreachable at http://host.docker.internal:11439: <urlopen error [Errno 111] Connection refused>",
+      "checks": [],
+      "trace_file": "reports/traces/20261205T130634Z/HUM-002.json",
+      "answer": "**Next steps:**\n\nA human agent will contact you shortly regarding escalation **1**. They will:\n- Guide you through the fraud investigation process\n- Help you open the dispute formally if you wish to proceed\n- Advise on what documentation may be needed to support your claim\n\nYou have until **6 Novemb"
+    }
+  ]
+}

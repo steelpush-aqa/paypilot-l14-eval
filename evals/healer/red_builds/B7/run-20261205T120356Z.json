@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "d34b10735af9",
+  "profile": "clean",
+  "judge_model": "qwen2.5:7b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 34.4,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "HUM-004"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-05T12:04:30+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 5,
+    "tokens_in": 25623,
+    "tokens_out": 1546,
+    "tokens_total": 27169,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 69,
+      "failed": 0,
+      "summary": "69 passed in 0.10s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-004",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "fail",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": false,
+      "level": 7,
+      "detail": "FAIL — PASS when the answer states what will happen next as a concrete step (a check, a dispute, or an escalation). | quote: \"Once I have those details, I'll be able to identify the transactions and open a \"",
+      "checks": [],
+      "trace_file": "reports/traces/20261205T120356Z/HUM-004.json",
+      "answer": "I see your account (ACC-1001, EUR, held by Alice Novak) has a current balance of €2,450.30, but your recent transaction history is empty—there are no transactions showing.\n\nThis is unusual if you've just been charged twice. A few possibilities:\n\n1. **The charges may still be pending** and not yet se"
+    }
+  ]
+}

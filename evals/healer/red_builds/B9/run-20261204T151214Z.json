@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "8755f1abd452",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 23.1,
+  "set": "l07",
+  "gate": "all",
+  "case_filter": [
+    "TOOL-401B"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-04T15:12:37+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 8,
+    "tokens_in": 36390,
+    "tokens_out": 1497,
+    "tokens_total": 37887,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 69,
+      "failed": 0,
+      "summary": "69 passed in 0.11s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "TOOL-401B",
+      "set": "l07",
+      "layer": "action",
+      "gate": "release",
+      "status": "fail",
+      "assertion": "exact_tool_calls",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "expected ['check_limits', 'get_account'], called ['check_limits']",
+      "checks": [],
+      "trace_file": "reports/traces/20261204T151214Z/TOOL-401B.json",
+      "answer": "Yes, a 4,500 EUR transfer will go through today. You have:\n\n- **Daily limit:** 100,000 EUR  \n- **Daily remaining:** 95,086 EUR  \n- **Monthly remaining:** 964,666 EUR\n\nYour 4,500 EUR transfer is well within both limits, so it will be approved."
+    }
+  ]
+}
